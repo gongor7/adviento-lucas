@@ -41,6 +41,7 @@ export default function AdventCalendar() {
   const { store, mounted } = useAdventStore();
   const [unlocked, setUnlocked] = useState<number | null>(null);
   const [december, setDecember] = useState(false);
+  const [today, setToday] = useState<number | null>(null);
   const [shaking, setShaking] = useState<number | null>(null);
   const [opening, setOpening] = useState<number | null>(null);
 
@@ -48,6 +49,8 @@ export default function AdventCalendar() {
     const now = new Date();
     setUnlocked(unlockedDays(now));
     setDecember(isDecember(now));
+    const date = now.getDate();
+    setToday(isDecember(now) && date >= 1 && date <= 24 ? date : null);
   }, []);
 
   const openDoor = (day: number) => {
@@ -92,6 +95,7 @@ export default function AdventCalendar() {
           const meta = CHAPTERS.find((c) => c.day === day)!;
           const isOpen = unlocked !== null && day <= unlocked;
           const isRead = readSet.has(day);
+          const isToday = today === day;
           const isShaking = shaking === day;
           const isOpening = opening === day;
           const tint = TINTS[index % TINTS.length];
@@ -99,6 +103,7 @@ export default function AdventCalendar() {
             "door",
             isOpen ? "door-open" : "door-locked",
             isRead ? "door-read" : "",
+            isToday ? "door-today" : "",
             isShaking ? "door-shake" : "",
             isOpening ? "door-opening" : "",
           ]
@@ -114,11 +119,16 @@ export default function AdventCalendar() {
                   className={classes}
                   style={style}
                   onClick={() => openDoor(day)}
-                  aria-label={`Abrir el día ${day}: Lucas ${day}, ${meta.title}`}
+                  aria-label={`Abrir el día ${day}: Lucas ${day}, ${meta.title}${isToday ? " (hoy)" : ""}`}
                 >
                   <Icon name={meta.icon} className="door-icon" />
                   <span className="door-num">{day}</span>
                   <span className="door-ref">Lucas {day}</span>
+                  {isToday && (
+                    <span className="door-chip-hoy" aria-hidden="true">
+                      HOY
+                    </span>
+                  )}
                   {isRead && (
                     <span className="door-chip" aria-hidden="true">
                       ✓
