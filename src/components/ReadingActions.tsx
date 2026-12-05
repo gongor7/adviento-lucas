@@ -45,7 +45,7 @@ export default function ReadingActions({ day }: { day: number }) {
           </button>
           {isRead && !isFinale && (
             <button type="button" className="btn-ghost" onClick={() => setRewardOpen(true)}>
-              Ver mi premio ✨
+              Ver mi sorpresa ✨
             </button>
           )}
         </div>
@@ -53,7 +53,7 @@ export default function ReadingActions({ day }: { day: number }) {
         <p className="mt-3 text-xs text-mist-400">
           {isRead
             ? "Que esta palabra te acompañe hoy ✨"
-            : "Al terminar te espera tu premio: la promesa del capítulo."}
+            : "Al terminar la lectura te espera una sorpresa ✨"}
         </p>
       </div>
 
