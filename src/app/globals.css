@@ -529,6 +529,67 @@ body {
   transform: translateY(-2px);
 }
 
+/* ---------- Banner de la sorpresa (portada) ---------- */
+
+.surprise-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(240, 211, 138, 0.22);
+  background:
+    radial-gradient(90% 140% at 50% 0%, rgba(211, 161, 63, 0.13), rgba(255, 255, 255, 0.02) 55%),
+    linear-gradient(165deg, #101a3a, #0a1230);
+  padding: 2.6rem 1.75rem;
+  text-align: center;
+  box-shadow:
+    0 24px 60px -30px rgba(0, 0, 0, 0.9),
+    0 0 40px -12px rgba(230, 188, 97, 0.12);
+}
+
+.surprise-banner::before,
+.surprise-banner::after {
+  content: "✦";
+  position: absolute;
+  top: 1.15rem;
+  color: rgba(240, 211, 138, 0.75);
+  font-size: 0.85rem;
+}
+
+.surprise-banner::before {
+  left: 1.35rem;
+}
+
+.surprise-banner::after {
+  right: 1.35rem;
+}
+
+.surprise-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 9999px;
+  color: var(--color-gold-200);
+  background: radial-gradient(circle at 30% 25%, rgba(240, 211, 138, 0.3), rgba(211, 161, 63, 0.1));
+  border: 1px solid rgba(240, 211, 138, 0.35);
+  animation: badge-glow 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes badge-glow {
+  from {
+    box-shadow: 0 0 22px -8px rgba(230, 188, 97, 0.35);
+    transform: scale(1);
+  }
+  to {
+    box-shadow: 0 0 42px 2px rgba(230, 188, 97, 0.55);
+    transform: scale(1.06);
+  }
+}
+
 /* ---------- Sorpresa ---------- */
 
 .surprise-backdrop {

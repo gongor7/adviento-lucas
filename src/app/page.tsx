@@ -36,45 +36,20 @@ export default function HomePage() {
           <AdventCalendar />
         </section>
 
-        <section className="mx-auto w-full max-w-5xl px-4 py-16" aria-labelledby="how-heading">
-          <h2 id="how-heading" className="sr-only">
-            Cómo funciona
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="card-soft flex flex-col items-center gap-3 px-6 py-8 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-300/30 bg-gold-500/10 text-gold-300">
-                <Icon name="star" className="h-5 w-5" />
-              </span>
-              <h3 className="font-display text-xl font-semibold text-cream-100">
-                Una puerta cada día
-              </h3>
-              <p className="text-sm leading-relaxed text-mist-300">
-                Del 1 al 24 de diciembre se abre un capítulo nuevo de Lucas, en orden, del
-                pesebre a la tumba vacía.
-              </p>
-            </div>
-            <div className="card-soft flex flex-col items-center gap-3 px-6 py-8 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-300/30 bg-gold-500/10 text-gold-300">
-                <Icon name="scroll" className="h-5 w-5" />
-              </span>
-              <h3 className="font-display text-xl font-semibold text-cream-100">Lee a tu ritmo</h3>
-              <p className="text-sm leading-relaxed text-mist-300">
-                Tu progreso se guarda en este navegador. Vuelve cada día y retoma justo donde
-                lo dejaste.
-              </p>
-            </div>
-            <div className="card-soft flex flex-col items-center gap-3 px-6 py-8 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-300/30 bg-gold-500/10 text-gold-300">
-                <Icon name="gift" className="h-5 w-5" />
-              </span>
-              <h3 className="font-display text-xl font-semibold text-cream-100">
-                Una sorpresa te espera
-              </h3>
-              <p className="text-sm leading-relaxed text-mist-300">
-                Cada día esconde una sorpresa al terminar la lectura. Y el día de
-                Nochebuena… la más especial de todas 🎁
-              </p>
-            </div>
+        <section className="mx-auto w-full max-w-3xl px-4 pt-10 pb-16" aria-labelledby="surprise-heading">
+          <div className="surprise-banner">
+            <span className="surprise-badge">
+              <Icon name="gift" className="h-6 w-6" />
+            </span>
+            <h2 id="surprise-heading" className="font-display text-2xl font-semibold text-cream-100 text-glow-gold sm:text-3xl">
+              Una sorpresa te espera
+            </h2>
+            <p className="text-sm leading-relaxed text-mist-200">
+              Cada día guarda una pequeña sorpresa para cuando termines tu lectura.
+            </p>
+            <p className="font-display text-lg italic text-gold-200">
+              Y el día de Nochebuena… la más especial de todas 🎁
+            </p>
           </div>
         </section>
       </main>
