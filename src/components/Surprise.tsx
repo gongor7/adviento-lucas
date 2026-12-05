@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CHAPTERS } from "@/data/chapters";
 import { Icon } from "@/components/icons";
 import Confetti from "@/components/Confetti";
+import { shareStoryImage } from "@/lib/story";
 import { useAdventStore } from "@/lib/store";
 
 // Lucas 2:10-11, Reina-Valera 1909 (dominio público), texto normalizado.
@@ -107,7 +108,7 @@ function NativityScene({ className = "" }: { className?: string }) {
 /** La sorpresa del día 24: mensaje final, cita, recap del camino y confeti. */
 export default function Surprise() {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [shareState, setShareState] = useState<"idle" | "shared" | "cancelled" | "downloaded">("idle");
   const { store, mounted } = useAdventStore();
   const readCount = mounted ? store.read.length : 0;
 
@@ -125,19 +126,15 @@ export default function Surprise() {
   }, [open]);
 
   const share = async () => {
-    const text = "¡Feliz Navidad! Caminé el Evangelio de Lucas en este adviento ✨";
-    const url = window.location.origin;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: "Adviento con Lucas", text, url });
-      } else {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 2200);
-      }
-    } catch {
-      // El usuario canceló el diálogo de compartir.
-    }
+    const result = await shareStoryImage({
+      day: 24,
+      title: "¡Feliz Navidad!",
+      verseText: QUOTE,
+      verseRef: QUOTE_REF,
+      readCount,
+      finale: true,
+    });
+    setShareState(result);
   };
 
   return (
@@ -205,12 +202,21 @@ export default function Surprise() {
               style={{ animationDelay: "1.9s" }}
             >
               <button type="button" className="btn-gold" onClick={share}>
-                {copied ? "¡Copiado! ✨" : "Compartir esta alegría"}
+                <Icon name="star" className="h-4 w-4" />
+                {shareState === "downloaded"
+                  ? "¡Imagen descargada! Súbela a tu historia"
+                  : shareState === "shared"
+                    ? "¡Compartida! ✨"
+                    : "Compartir mi historia de Navidad"}
               </button>
               <button type="button" className="btn-ghost" onClick={() => setOpen(false)}>
                 Volver a Lucas 24
               </button>
             </div>
+            <p className="rise max-w-xs text-xs leading-relaxed text-mist-400" style={{ animationDelay: "2s" }}>
+              En el móvil se abre el menú para publicarla directo en Instagram;
+              en computadora se descarga para que la subas a tu historia.
+            </p>
           </div>
           <Confetti key={String(open)} count={170} duration={4500} />
         </div>

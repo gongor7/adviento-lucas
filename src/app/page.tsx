@@ -68,10 +68,11 @@ export default function HomePage() {
                 <Icon name="gift" className="h-5 w-5" />
               </span>
               <h3 className="font-display text-xl font-semibold text-cream-100">
-                Una sorpresa al final
+                Un premio cada día
               </h3>
               <p className="text-sm leading-relaxed text-mist-300">
-                Camina los 24 días y el día de Nochebuena te espera un regalo muy especial.
+                Al terminar cada capítulo te espera su promesa, lista para compartir
+                en tu historia. Y el día de Nochebuena, una sorpresa muy especial.
               </p>
             </div>
           </div>
